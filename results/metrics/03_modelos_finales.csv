@@ -1,0 +1,5 @@
+modelo,entrenado_con_filas,tiempo_s,archivo,MB
+Regresión Logística,559708,7.090064764022827,03_regresion_logistica.joblib,0.002838
+SVM lineal,559708,7.5793821811676025,03_svm_lineal.joblib,0.002791
+SVM RBF,20000,14.798173189163208,03_svm_rbf.joblib,0.172521
+Random Forest,559708,450.64762449264526,03_random_forest.joblib,16.026384
