@@ -1,0 +1,18 @@
+{
+  "Regresión Logística": {
+    "C": 0.1
+  },
+  "SVM lineal": {
+    "C": 0.01
+  },
+  "SVM RBF": {
+    "C": 1,
+    "gamma": "scale"
+  },
+  "Random Forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 1,
+    "max_features": 0.5,
+    "max_depth": 12
+  }
+}
