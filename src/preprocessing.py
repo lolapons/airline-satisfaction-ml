@@ -49,7 +49,7 @@ def split_features_target(df):
 
 
 def split_data(X, y):
-    """Hold-out estratificado. El test no se toca hasta la evaluación final (P4)."""
+    """Hold-out estratificado. El test no se toca hasta la evaluación final (Andrés)."""
     return train_test_split(X, y, test_size=TEST_SIZE, stratify=y, random_state=SEED)
 
 
@@ -89,7 +89,7 @@ def build_preprocessor(X):
 
 
 def load_prepared():
-    """Atajo para P2/P3/P4: devuelve X_train, X_test, y_train, y_test ya limpios."""
+    """Atajo para Patricia/Angela/Andrés: devuelve X_train, X_test, y_train, y_test ya limpios."""
     df = clean(load_train())
     X, y = split_features_target(df)
     return split_data(X, y)

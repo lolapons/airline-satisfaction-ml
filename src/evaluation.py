@@ -1,12 +1,12 @@
-"""Funciones de evaluación e integración (responsable: P4).
+"""Funciones de evaluación e integración (responsable: Andrés).
 
-Lee lo que exportan P2 y P3 (ver NORMAS.md §7):
-- P3 (notebook 03): cada modelo final como Pipeline completo (preprocesado + clasificador)
+Lee lo que exportan Patricia y Angela:
+- Angela (notebook 03): cada modelo final como Pipeline completo (preprocesado + clasificador)
   entrenado con X_train en ``results/models/03_<modelo>.joblib``, la lista de ficheros en
   ``results/metrics/03_modelos_finales.csv`` (columnas ``modelo`` y ``archivo``), el mejor en
   ``results/models/03_mejor_modelo.joblib`` y la tabla de validación cruzada en
   ``results/metrics/03_cv_modelos_optimizados.csv`` (columnas ``modelo`` y ``cv_roc_auc``).
-- P2 (notebook 02): ``results/metrics/segmentos.csv`` con columnas ``indice`` (índice de la fila
+- Patricia (notebook 02): ``results/metrics/segmentos.csv`` con columnas ``indice`` (índice de la fila
   tras ``load_prepared``), ``split`` (train/test) y ``segmento``.
 """
 import joblib
@@ -32,14 +32,14 @@ SEGMENTOS_FILE = METRICS / "segmentos.csv"
 
 # ---------------------------------------------------------------- carga de artefactos
 def load_cv_table(path=CV_FILE):
-    """Tabla de CV de P3, con la columna del ROC-AUC renombrada a ``roc_auc_cv``."""
+    """Tabla de CV de Angela, con la columna del ROC-AUC renombrada a ``roc_auc_cv``."""
     if not path.exists():
         return None
     return pd.read_csv(path).rename(columns={"cv_roc_auc": "roc_auc_cv"})
 
 
 def load_supervised_models(finales=FINALES_FILE, folder=MODELS):
-    """{nombre: pipeline} con los modelos finales de P3 cuyo fichero esté disponible."""
+    """{nombre: pipeline} con los modelos finales de Angela cuyo fichero esté disponible."""
     if not finales.exists():
         return {}
     tabla = pd.read_csv(finales)
@@ -48,7 +48,7 @@ def load_supervised_models(finales=FINALES_FILE, folder=MODELS):
 
 
 def best_model_name(cv_table):
-    """Mejor modelo por ROC-AUC en validación cruzada (nunca por el hold-out), igual que P3."""
+    """Mejor modelo por ROC-AUC en validación cruzada (nunca por el hold-out), igual que Angela."""
     return cv_table.sort_values("roc_auc_cv", ascending=False)["modelo"].iloc[0]
 
 
@@ -60,9 +60,9 @@ def ensure_best_model(models, best_name, path=BEST_FILE):
 
 
 def load_test_segments(X_test, path=SEGMENTOS_FILE):
-    """Segmento de P2 para cada fila del hold-out, alineado por índice.
+    """Segmento de Patricia para cada fila del hold-out, alineado por índice.
 
-    Falla con un mensaje claro si los índices no cuadran (señal de que P2 y P4 no usan la
+    Falla con un mensaje claro si los índices no cuadran (señal de que Patricia y Andrés no usan la
     misma limpieza/partición).
     """
     seg = pd.read_csv(path)
@@ -70,7 +70,7 @@ def load_test_segments(X_test, path=SEGMENTOS_FILE):
     out = seg.reindex(X_test.index)
     if out.isna().any():
         raise ValueError(f"{out.isna().sum()} filas del hold-out sin segmento: "
-                         "¿P2 usó la misma versión de src/preprocessing.py?")
+                         "¿Patricia usó la misma versión de src/preprocessing.py?")
     return out.astype(int).rename("segmento")
 
 
