@@ -15,10 +15,10 @@ grupos funciona mejor o peor el modelo.
 
 | Persona | Nombre | Rol | Notebook | Informe |
 |---|---|---|---|---|
-| P1 | _(nombre)_ | Datos, EDA y preprocesado base | `01_eda_preprocesado` | §2, §3 |
-| P2 | _(nombre)_ | No supervisado: clustering de pasajeros | `02_clustering` | §4, §5 (clustering) |
-| P3 | _(nombre)_ | Supervisado: modelado y optimización | `03_modelado_supervisado` | §4 (supervisado) |
-| P4 | _(nombre)_ | Evaluación, integración y conclusiones | `04_evaluacion_integracion` | §5, §6 |
+| P1 | _Lola_ | Datos, EDA y preprocesado base | `01_eda_preprocesado` | §2, §3 |
+| P2 | _Patricia_ | No supervisado: clustering de pasajeros | `02_clustering` | §4, §5 (clustering) |
+| P3 | _Angela_ | Supervisado: modelado y optimización | `03_modelado_supervisado` | §4 (supervisado) |
+| P4 | _Andrés_ | Evaluación, integración y conclusiones | `04_evaluacion_integracion` | §5, §6 |
 
 ## Estructura
 
